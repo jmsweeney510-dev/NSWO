@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="California Owl Research is a collaborative effort focused on owl ecology, bird banding, movement research, and conservation across California.">
+  <meta name="theme-color" content="#243c32">
+  <title>California Owl Research | Fieldwork, Movement & Conservation</title>
+  <style>
+    :root {
+      --pine: #243c32;
+      --pine-2: #304b3e;
+      --moss: #77866a;
+      --sage: #dce2d4;
+      --cream: #f4f1e8;
+      --paper: #fbfaf6;
+      --ink: #26332d;
+      --muted: #68746a;
+      --clay: #b87953;
+      --line: #dedfd5;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; }
+    .skip { position: absolute; left: -9999px; top: 0; }
+    .skip:focus { left: 1rem; top: 1rem; z-index: 99; background: white; padding: .7rem; }
+    .wrap { width: min(var(--max), calc(100% - 3rem)); margin-inline: auto; }
+    .topline { height: 5px; background: linear-gradient(90deg, var(--clay), #d1b68b, var(--moss)); }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(251,250,246,.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(38,51,45,.1); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .brand { display: flex; align-items: center; gap: .8rem; text-decoration: none; min-width: 220px; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; color: var(--cream); background: var(--pine); }
+    .brand-name { font-family: var(--serif); font-size: 1.18rem; line-height: 1.05; letter-spacing: -.02em; }
+    .brand-name small { display: block; margin-top: .3rem; font: 600 .58rem var(--sans); text-transform: uppercase; letter-spacing: .17em; color: var(--moss); }
+    nav { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.6rem); }
+    nav a { text-decoration: none; font-size: .78rem; font-weight: 650; color: #536057; }
+    nav a:hover, nav a:focus { color: var(--clay); }
+    .nav-cta { padding: .7rem 1rem; border: 1px solid var(--pine); border-radius: 2px; color: var(--pine); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; padding: .55rem .7rem; border-radius: 3px; color: var(--pine); font: inherit; }
+    .hero { background: var(--pine); color: var(--cream); overflow: hidden; position: relative; }
+    .hero::before { content: ""; position: absolute; inset: 0; opacity: .2; background: radial-gradient(ellipse at 80% 20%, #a5b08b 0, transparent 36%), radial-gradient(ellipse at 15% 100%, #b87953 0, transparent 38%); }
+    .hero-inner { position: relative; min-height: 590px; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 3rem; padding-block: 5.5rem; }
+    .eyebrow { display: flex; align-items: center; gap: .7rem; color: #c7d0bd; font-size: .68rem; font-weight: 750; letter-spacing: .19em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 30px; height: 1px; background: var(--clay); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 720px; margin: 1.2rem 0 1.3rem; font: 400 clamp(3rem, 6.5vw, 5.8rem)/.99 var(--serif); letter-spacing: -.055em; }
+    h1 em { color: #c6cfb7; font-style: italic; }
+    .hero-copy { max-width: 560px; color: #d5dbd0; font-size: 1.02rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; padding: .9rem 1.2rem; border: 1px solid transparent; text-decoration: none; font-size: .78rem; font-weight: 750; letter-spacing: .04em; transition: .2s ease; }
+    .btn-primary { background: var(--cream); color: var(--pine); }
+    .btn-primary:hover { background: white; transform: translateY(-2px); }
+    .btn-outline { border-color: rgba(244,241,232,.45); color: var(--cream); }
+    .btn-outline:hover { background: rgba(255,255,255,.08); }
+    .hero-art { min-height: 410px; position: relative; display: grid; place-items: center; }
+    .orbit { position: absolute; width: min(100%, 420px); aspect-ratio: 1; border: 1px solid rgba(220,226,212,.25); border-radius: 50%; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; border: 1px solid rgba(220,226,212,.18); border-radius: 50%; inset: 30px; }
+    .orbit::after { inset: 65px; }
+    .owl-illustration { width: min(83%, 350px); position: relative; z-index: 1; filter: drop-shadow(0 20px 28px rgba(0,0,0,.22)); }
+    .hero-note { position: absolute; bottom: 4%; right: 0; max-width: 190px; padding: .9rem 1rem; border-left: 2px solid var(--clay); background: rgba(17,34,27,.65); color: #d5dbd0; font: italic .86rem/1.45 var(--serif); }
+    .hero-note b { display: block; margin-top: .45rem; color: #f4f1e8; font: 700 .62rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+    .ticker { background: #e8e9df; border-bottom: 1px solid var(--line); }
+    .ticker-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-block: 1.05rem; color: #58665a; font-size: .67rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .ticker span::before { content: "✳"; color: var(--clay); margin-right: .65rem; }
+    section { padding-block: 6rem; scroll-margin-top: 85px; }
+    .section-head { max-width: 680px; margin-bottom: 2.7rem; }
+    .kicker { margin-bottom: .8rem; color: var(--clay); font-size: .68rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h2 { margin-bottom: 1rem; font: 400 clamp(2.3rem, 4vw, 3.7rem)/1.08 var(--serif); letter-spacing: -.04em; color: var(--pine); }
+    .lead { color: var(--muted); font-size: 1.02rem; max-width: 650px; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .intro-aside { padding: 2rem; background: var(--cream); border-top: 3px solid var(--moss); }
+    .intro-aside p { margin: 0; font: 1.35rem/1.5 var(--serif); color: var(--pine); }
+    .intro-aside small { display: block; margin-top: 1.2rem; color: var(--muted); font-size: .68rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .research { background: #eeefe8; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .card { background: var(--paper); border: 1px solid #e0e1d8; }
+    .card-art { height: 190px; display: grid; place-items: center; position: relative; overflow: hidden; background: linear-gradient(140deg, #344e40, #7e8c70); }
+    .card:nth-child(2) .card-art { background: linear-gradient(140deg, #7b765d, #b5a17c); }
+    .card:nth-child(3) .card-art { background: linear-gradient(140deg, #334b4c, #82928b); }
+    .card-art::after { content: ""; position: absolute; width: 240px; height: 240px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; }
+    .card-art svg { width: 92px; height: 92px; color: rgba(255,255,255,.9); position: relative; z-index: 1; }
+    .card-body { padding: 1.55rem; }
+    .card-index { color: var(--clay); font-size: .65rem; font-weight: 800; letter-spacing: .14em; }
+    h3 { margin: .55rem 0 .65rem; color: var(--pine); font: 400 1.55rem/1.15 var(--serif); }
+    .card-body p { margin-bottom: 0; color: var(--muted); font-size: .88rem; }
+    .feature { display: grid; grid-template-columns: .95fr 1.05fr; background: var(--pine); color: var(--cream); }
+    .feature-visual { min-height: 520px; position: relative; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #68785e, #31483a 65%, #243c32); }
+    .feature-visual::before { content: ""; position: absolute; width: 75%; aspect-ratio: 1; border: 1px solid rgba(244,241,232,.25); border-radius: 50%; }
+    .feature-visual::after { content: "FIELD STUDY  /  CALIFORNIA"; position: absolute; bottom: 2rem; left: 2rem; color: #d7dfd4; font-size: .65rem; font-weight: 750; letter-spacing: .18em; }
+    .feature-owl { width: min(65%, 300px); position: relative; z-index: 1; }
+    .feature-copy { padding: clamp(2.5rem, 6vw, 5rem); align-self: center; }
+    .feature-copy .kicker { color: #c5b08e; }
+    .feature-copy h2 { color: var(--cream); }
+    .feature-copy p { color: #d1d9ce; }
+    .feature-copy .btn { margin-top: 1rem; }
+    .methods-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 4rem; }
+    .method { display: grid; grid-template-columns: 50px 1fr; gap: 1rem; }
+    .method-icon { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--moss); }
+    .method h3 { margin: .1rem 0 .45rem; font-size: 1.35rem; }
+    .method p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .fieldwork { background: var(--cream); }
+    .fieldwork-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .field-art { min-height: 360px; position: relative; overflow: hidden; background: linear-gradient(150deg, #65785d, #263e33); display: grid; place-items: center; }
+    .field-art::before { content: ""; position: absolute; width: 85%; height: 130%; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; transform: rotate(35deg); }
+    .field-art svg { width: 65%; max-width: 290px; color: #e4e6d9; position: relative; }
+    .field-copy ul { padding-left: 1.1rem; color: var(--muted); }
+    .field-copy li { padding: .35rem 0; }
+    .people { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .people-note { padding: 2rem; border: 1px solid var(--line); background: white; }
+    .people-note h3 { margin-top: 0; }
+    .people-note p { color: var(--muted); font-size: .9rem; }
+    .people-note .placeholder { color: #8b735f; font-style: italic; }
+    .contact { background: #e9ece3; }
+    .contact-inner { display: grid; grid-template-columns: 1.1fr .9fr; gap: 4rem; align-items: center; }
+    .contact-box { padding: 2rem; background: var(--paper); border: 1px solid var(--line); }
+    .contact-box a { color: var(--pine); text-decoration-color: var(--moss); text-underline-offset: 4px; }
+    footer { padding-block: 2rem; background: #1b3027; color: #cbd3c7; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 2rem; align-items: center; }
+    footer p { margin: 0; font-size: .75rem; }
+    footer a { color: #e4e8df; text-decoration: none; font-size: .75rem; }
+    .footer-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .fine { margin-top: .7rem; color: #9eab9d; font-size: .65rem; }
+    @media (max-width: 820px) {
+      .wrap { width: min(var(--max), calc(100% - 2rem)); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: inline-block; }
+      nav { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 1.2rem 1rem 1.5rem; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 1rem; }
+      nav.open { display: flex; }
+      nav a { padding: .25rem 0; }
+      .nav-cta { text-align: center; }
+      .hero-inner { grid-template-columns: 1fr; gap: 1rem; padding-block: 4.5rem 3rem; }
+      .hero-art { min-height: 300px; }
+      .orbit { width: 300px; }
+      .hero-note { right: 2%; bottom: 0; }
+      .intro-grid, .feature, .fieldwork-grid, .contact-inner { grid-template-columns: 1fr; gap: 2.2rem; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .feature-visual { min-height: 340px; }
+      .methods-grid { gap: 2rem; }
+      section { padding-block: 4.5rem; }
+    }
+    @media (max-width: 560px) {
+      .brand { min-width: 0; }
+      .brand-name { font-size: 1rem; }
+      .ticker-inner { justify-content: flex-start; gap: .7rem 1.2rem; }
+      .cards, .methods-grid, .people { grid-template-columns: 1fr; }
+      .card-art { height: 160px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .hero-note { max-width: 160px; font-size: .76rem; }
+      h1 { font-size: clamp(2.9rem, 14vw, 4.5rem); }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topline"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="California Owl Research home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="29" height="29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 20 8 8l11 7M38 20l2-12-11 7"/><path d="M10 18c0-7 6-11 14-11s14 4 14 11v12c0 8-6 13-14 13S10 38 10 30z"/>
+          <circle cx="18" cy="24" r="4.5"/><circle cx="30" cy="24" r="4.5"/><path d="m22 31 2 3 2-3M18 24h.1M30 24h.1"/>
+        </svg>
+      </span>
+      <span class="brand-name">California Owl Research<small>Fieldwork · Science · Conservation</small></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#research">Research</a><a href="#banding">Banding</a><a href="#fieldwork">Fieldwork</a><a href="#people">People</a><a class="nav-cta" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="home">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">Collaborative field research · California</div>
+        <h1>Following the quiet lives of <em>owls.</em></h1>
+        <p class="hero-copy">California Owl Research brings together field observation, bird banding, and emerging tracking tools to better understand owl ecology and movement across California.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#research">Explore our research <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline" href="#about">About the project</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Decorative line illustration of an owl">
+        <div class="orbit"></div>
+        <svg class="owl-illustration" viewBox="0 0 360 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M84 153 69 43l91 63M276 153l15-110-91 63" stroke="#D9DFD1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M73 145c0-65 43-105 107-105s107 40 107 105v119c0 71-44 111-107 111S73 335 73 264V145Z" fill="#71836C" stroke="#D9DFD1" stroke-width="3"/>
+          <path d="M88 177c-32 43-25 113 10 146M272 177c32 43 25 113-10 146" stroke="#C5CFB8" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="133" cy="174" r="39" fill="#E9E6D9" stroke="#D9DFD1" stroke-width="3"/>
+          <circle cx="227" cy="174" r="39" fill="#E9E6D9" stroke="#D9DFD1" stroke-width="3"/>
+          <circle cx="137" cy="176" r="16" fill="#263C31"/><circle cx="223" cy="176" r="16" fill="#263C31"/>
+          <circle cx="142" cy="170" r="4" fill="#F4F1E8"/><circle cx="228" cy="170" r="4" fill="#F4F1E8"/>
+          <path d="m166 216 14 20 14-20-14-11-14 11Z" fill="#B87953"/>
+          <path d="M119 259c17 19 34 27 61 27s44-8 61-27M130 310l-10 26m110-26 10 26" stroke="#D9DFD1" stroke-width="3" stroke-linecap="round"/>
+          <path d="M154 359v19m52-19v19m-63 0h22m30 0h22" stroke="#B87953" stroke-width="4" stroke-linecap="round"/>
+          <path d="M91 102c-19 17-31 41-35 69m213-69c19 17 31 41 35 69" stroke="#B9C5AE" stroke-width="2" stroke-dasharray="5 8"/>
+          <path d="M180 45v-23m-9 9 9-9 9 9" stroke="#B9C5AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="hero-note">“Good field science begins with careful observation.”<b>Our guiding approach</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker"><div class="wrap ticker-inner"><span>California-focused research</span><span>Ethical field methods</span><span>Collaborative science</span><span>Conservation in practice</span></div></div>
+
+  <section id="about">
+    <div class="wrap intro-grid">
+      <div>
+        <div class="kicker">Who we are</div>
+        <h2>Curiosity in the field. Better questions for conservation.</h2>
+        <p class="lead">California Owl Research is a collaborative research and monitoring initiative centered on the ecology of owls in California. We connect field-based monitoring with emerging tools to learn more about how owls use landscapes and move through them.</p>
+      </div>
+      <aside class="intro-aside">
+        <p>From a banding station in the coastal hills to a receiver listening for tagged wildlife, every observation can help build a clearer picture.</p>
+        <small>Fieldwork · Monitoring · Movement ecology</small>
+      </aside>
+    </div>
+  </section>
+
+  <section class="research" id="research">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Research priorities</div>
+        <h2>Connecting field observations to broader ecological questions.</h2>
+        <p class="lead">Our work is organized around complementary approaches. Project details, study questions, and collaborators will be added as the research develops.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 76c13-20 18-42 31-52 12 10 20 32 33 52M25 76h50M50 24v51"/><path d="M37 45c8-8 18-8 26 0M40 58c6-5 14-5 20 0"/></svg>
+          </div>
+          <div class="card-body"><span class="card-index">01 / MOVEMENT ECOLOGY</span><h3>Where do owls go?</h3><p>Investigating migration, seasonal movements, connectivity, and the ways individual owls use California's varied landscapes.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M50 16v68M24 84h52M30 28h40M37 28v42m26-42v42M24 70h52"/><circle cx="50" cy="16" r="5"/><path d="M37 70c0-9 6-15 13-15s13 6 13 15"/></svg>
+          </div>
+          <div class="card-body"><span class="card-index">02 / BANDING & MONITORING</span><h3>Learning from careful monitoring.</h3><p>Using standardized banding and field observations to document species, age classes, seasonal patterns, and individual histories.</p></div>
+        </article>
+        <article class="card">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M50 16v68M38 84h24M43 72h14M50 16l-9 12h18L50 16Z"/><path d="M29 40c-9 9-9 23 0 32M71 40c9 9 9 23 0 32M19 30c-15 16-15 36 0 52M81 30c15 16 15 36 0 52"/></svg>
+          </div>
+          <div class="card-body"><span class="card-index">03 / WILDLIFE TRACKING</span><h3>Following movement across boundaries.</h3><p>Exploring Motus and other telemetry approaches to improve understanding of movement pathways and habitat connections.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="banding" style="padding:0">
+    <div class="feature">
+      <div class="feature-visual">
+        <svg class="feature-owl" viewBox="0 0 300 340" fill="none" stroke="#E8E8DA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M63 125 53 35l72 54M237 125l10-90-72 54"/><path d="M58 120c0-56 37-91 92-91s92 35 92 91v104c0 61-38 96-92 96s-92-35-92-96V120Z" fill="#6F8069" stroke="#D9DFD1"/>
+          <circle cx="115" cy="143" r="33" fill="#EEEBDD"/><circle cx="185" cy="143" r="33" fill="#EEEBDD"/><circle cx="118" cy="145" r="13" fill="#263C31"/><circle cx="182" cy="145" r="13" fill="#263C31"/>
+          <path d="m139 180 11 16 11-16-11-8-11 8Z" fill="#B87953" stroke="#B87953"/><path d="M100 218c15 17 30 23 50 23s35-6 50-23M120 282l-8 22m68-22 8 22" />
+        </svg>
+      </div>
+      <div class="feature-copy">
+        <div class="kicker">Featured species</div>
+        <h2>Northern Saw-whet Owl</h2>
+        <p><em>Aegolius acadicus</em></p>
+        <p>A small, nocturnal owl whose seasonal movements raise fascinating questions about migration, residency, and connectivity. Northern Saw-whet Owls are a central focus of our developing research program.</p>
+        <p>We are interested in combining long-term banding observations with tracking technologies and complementary ecological data to better understand movement across California.</p>
+        <a class="btn btn-outline" href="#contact">Connect about this research <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Methods & tools</div>
+        <h2>Multiple methods. A more complete picture.</h2>
+        <p class="lead">We use established field methods and emerging technologies to ask questions that no single data source can answer alone.</p>
+      </div>
+      <div class="methods-grid">
+        <article class="method"><div class="method-icon">✳</div><div><h3>Bird banding</h3><p>Marking and documenting individual birds under appropriate permits and established banding protocols.</p></div></article>
+        <article class="method"><div class="method-icon">⌁</div><div><h3>Motus telemetry</h3><p>Using automated radio telemetry networks to detect tagged wildlife and investigate movement between locations.</p></div></article>
+        <article class="method"><div class="method-icon">◌</div><div><h3>Acoustic monitoring</h3><p>Using autonomous recording units and sound analysis to support species monitoring and ecological studies.</p></div></article>
+        <article class="method"><div class="method-icon">⌖</div><div><h3>Spatial & ecological data</h3><p>Bringing together habitat, landscape, weather, and other environmental information to interpret field observations.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fieldwork" id="fieldwork">
+    <div class="wrap fieldwork-grid">
+      <div class="field-art" aria-hidden="true">
+        <svg viewBox="0 0 320 250" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 225 85 55l66 170M65 225 137 25l72 200M165 225l65-155 68 155M0 225h320"/>
+          <path d="M85 55 70 83h30L85 55ZM137 25l-17 36h34l-17-36ZM230 70l-15 31h30l-15-31Z" fill="#D9DFD1" fill-opacity=".15"/>
+          <path d="M30 225c35-22 55-22 90 0m65 0c28-19 54-19 95 0"/>
+          <path d="M120 155c8-8 17-8 25 0m-25 0 12 13 13-13"/>
+        </svg>
+      </div>
+      <div class="field-copy">
+        <div class="kicker">On the ground</div>
+        <h2>Research rooted in California's landscapes.</h2>
+        <p class="lead">Field projects bring together volunteers, banders, researchers, land managers, and conservation partners. Our aim is to build useful ecological knowledge while maintaining high standards for animal welfare and data stewardship.</p>
+        <ul>
+          <li>Seasonal owl monitoring and banding efforts</li>
+          <li>Collaboration with local research and conservation groups</li>
+          <li>Telemetry infrastructure and landscape connectivity</li>
+          <li>Responsible data sharing and science communication</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="people">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">People & partnerships</div>
+        <h2>Good research is collaborative.</h2>
+        <p class="lead">This project depends on the knowledge, time, and generosity of people working across field research, conservation, and community science.</p>
+      </div>
+      <div class="people">
+        <article class="people-note"><h3>Research team</h3><p class="placeholder">Add a short introduction to the project leads, banders, researchers, and their areas of expertise here.</p></article>
+        <article class="people-note"><h3>Collaborators & supporters</h3><p class="placeholder">Add partner organizations, participating banding stations, land managers, funders, and institutional affiliations—with permission.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Interested in collaborating?</h2>
+        <p class="lead">We welcome conversations with researchers, banders, conservation organizations, land managers, and others interested in owl ecology and monitoring in California.</p>
+      </div>
+      <div class="contact-box">
+        <h3>Contact California Owl Research</h3>
+        <p class="placeholder">Add a project email address or preferred contact method before publishing.</p>
+        <p><a href="mailto:hello@example.org?subject=California%20Owl%20Research%20inquiry">hello@example.org</a></p>
+        <small style="color:#68746a">Replace this sample address with a monitored project contact.</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div><p>© <span id="year"></span> California Owl Research</p><p class="fine">Fieldwork · Science · Conservation</p></div>
+    <div class="footer-links"><a href="#about">About</a><a href="#research">Research</a><a href="#contact">Contact</a><a href="#home">Back to top ↑</a></div>
+  </div>
+</footer>
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#site-nav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+  document.querySelector('#year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
